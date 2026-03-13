@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerPro - Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="leaderboard.css">
+    <link rel="stylesheet" href="create-post-modal.css">
+    <link rel="stylesheet" href="challenges-modal.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="logo.svg" alt="PeerPro" class="logo-image">
+                </div>
+                <span class="logo-text">PeerPro</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    Feed
+                </a>
+                <a href="leaderboard.html" class="nav-item active">
+                    <i class="fas fa-trophy"></i>
+                    Leaderboard
+                </a>
+                <button class="nav-item challenges-btn" onclick="openChallengesModal()">
+                    <i class="fas fa-bullseye"></i>
+                    Challenges
+                </button>
+            </nav>
+            
+            <div class="user-section">
+                <div class="points" onclick="openBuyPointsModal()">
+                    <i class="fas fa-star"></i>
+                    <span>1000 pts</span>
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="user-profile" onclick="window.location.href='profile.html'">
+                    <div class="user-avatar">J</div>
+                    <span class="username">John Doe</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Page Header -->
+            <div class="page-header leaderboard-header">
+                <div class="page-title">
+                    <div class="trophy-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="title-content">
+                        <h1>Leaderboard</h1>
+                        <p class="page-subtitle">Celebrating our top mentors and most dedicated learners</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Podium Section -->
+            <div class="podium-section">
+                <div class="podium-container">
+                    <!-- 2nd Place -->
+                    <div class="podium-position second">
+                        <div class="mentor-card">
+                            <div class="user-avatar large silver">
+                                <span>M</span>
+                                <div class="trophy-badge">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                            </div>
+                            <div class="mentor-info">
+                                <h3 class="mentor-name">Mike Chen</h3>
+                                <div class="mentor-points">2640 pts</div>
+                                <div class="mentor-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="rating-text">4.8 / 5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="podium-step second-step">
+                            <span class="position-number">2</span>
+                        </div>
+                    </div>
+
+                    <!-- 1st Place (Champion) -->
+                    <div class="podium-position first">
+                        <div class="mentor-card champion">
+                            <div class="user-avatar large gold">
+                                <span>S</span>
+                                <div class="crown-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                            </div>
+                            <div class="mentor-info">
+                                <h3 class="mentor-name">Sarah Johnson</h3>
+                                <div class="mentor-points">2850 pts</div>
+                                <div class="mentor-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="rating-text">4.9 / 5</span>
+                                </div>
+                                <div class="champion-badge">Champion</div>
+                            </div>
+                        </div>
+                        <div class="podium-step first-step">
+                            <span class="position-number">1</span>
+                        </div>
+                    </div>
+
+                    <!-- 3rd Place -->
+                    <div class="podium-position third">
+                        <div class="mentor-card">
+                            <div class="user-avatar large bronze">
+                                <span>E</span>
+                                <div class="trophy-badge">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                            </div>
+                            <div class="mentor-info">
+                                <h3 class="mentor-name">Emily Davis</h3>
+                                <div class="mentor-points">2420 pts</div>
+                                <div class="mentor-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="rating-text">4.7 / 5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="podium-step third-step">
+                            <span class="position-number">3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="leaderboard-filters">
+                <div class="filter-dropdown">
+                    <select id="filterSelect" class="filter-select">
+                        <option value="all">All</option>
+                        <option value="mentors">Top Mentors</option>
+                        <option value="learners">Top Learners</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <!-- Tabs Section -->
+            <div class="tabs-section">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="mentors">Top Mentors</button>
+                    <button class="tab-btn" data-tab="learners">Top Learners</button>
+                </div>
+            </div>
+
+            <!-- Mentors List -->
+            <div class="tab-content active" id="mentors-tab">
+                <div class="ranking-section">
+                    <div class="section-header">
+                        <i class="fas fa-trophy"></i>
+                        <h2>Top Mentors by Points</h2>
+                    </div>
+
+                    <div class="mentors-list">
+                        <!-- Mentor 1 - Sarah Johnson -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-icon crown">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium sarah">S</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Sarah Johnson</h3>
+                                    <span class="mentor-badge expert">Expert</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">React</span>
+                                    <span class="skill-tag mini">JavaScript</span>
+                                    <span class="skill-tag mini">Node.js</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span>4.9 / 5</span>
+                                    </div>
+                                    <span class="sessions">45 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">2850</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 2 - Mike Chen -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-icon silver">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium mike">M</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Mike Chen</h3>
+                                    <span class="mentor-badge master">Master</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">DevOps</span>
+                                    <span class="skill-tag mini">AWS</span>
+                                    <span class="skill-tag mini">Docker</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span>4.8 / 5</span>
+                                    </div>
+                                    <span class="sessions">38 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">2640</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 3 - Emily Davis -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-icon bronze">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium emily">E</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Emily Davis</h3>
+                                    <span class="mentor-badge expert">Expert</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">Python</span>
+                                    <span class="skill-tag mini">Data Science</span>
+                                    <span class="skill-tag mini">ML</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span>4.7 / 5</span>
+                                    </div>
+                                    <span class="sessions">35 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">2420</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 4 - Alex Kumar -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-number">#4</div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium alex">A</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Alex Kumar</h3>
+                                    <span class="mentor-badge professional">Professional</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">Mobile</span>
+                                    <span class="skill-tag mini">React Native</span>
+                                    <span class="skill-tag mini">iOS</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span>4.6 / 5</span>
+                                    </div>
+                                    <span class="sessions">32 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">2180</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 5 - Jessica Wong -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-number">#5</div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium jessica">J</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Jessica Wong</h3>
+                                    <span class="mentor-badge professional">Professional</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">UI/UX</span>
+                                    <span class="skill-tag mini">Figma</span>
+                                    <span class="skill-tag mini">Design</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <span>4.5 / 5</span>
+                                    </div>
+                                    <span class="sessions">29 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">1950</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 6 - David Smith -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-number">#6</div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium david">D</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">David Smith</h3>
+                                    <span class="mentor-badge advanced">Advanced</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">Java</span>
+                                    <span class="skill-tag mini">Spring Boot</span>
+                                    <span class="skill-tag mini">Backend</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <span>4.4 / 5</span>
+                                    </div>
+                                    <span class="sessions">26 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">1820</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 7 - Maria Rodriguez -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-number">#7</div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium maria">M</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Maria Rodriguez</h3>
+                                    <span class="mentor-badge advanced">Advanced</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">Vue.js</span>
+                                    <span class="skill-tag mini">TypeScript</span>
+                                    <span class="skill-tag mini">Frontend</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <span>4.3 / 5</span>
+                                    </div>
+                                    <span class="sessions">24 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">1670</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 8 - Robert Kim -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-number">#8</div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium robert">R</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Robert Kim</h3>
+                                    <span class="mentor-badge intermediate">Intermediate</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">PHP</span>
+                                    <span class="skill-tag mini">Laravel</span>
+                                    <span class="skill-tag mini">MySQL</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span>4.2 / 5</span>
+                                    </div>
+                                    <span class="sessions">21 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">1540</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 9 - Lisa Zhang -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-number">#9</div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium lisa">L</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Lisa Zhang</h3>
+                                    <span class="mentor-badge intermediate">Intermediate</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">Angular</span>
+                                    <span class="skill-tag mini">C#</span>
+                                    <span class="skill-tag mini">.NET</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span>4.1 / 5</span>
+                                    </div>
+                                    <span class="sessions">18 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">1420</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 10 - Tom Wilson -->
+                        <div class="mentor-item">
+                            <div class="mentor-rank">
+                                <div class="rank-number">#10</div>
+                            </div>
+                            <div class="mentor-avatar">
+                                <div class="user-avatar medium tom">T</div>
+                            </div>
+                            <div class="mentor-details">
+                                <div class="mentor-header">
+                                    <h3 class="mentor-name">Tom Wilson</h3>
+                                    <span class="mentor-badge intermediate">Intermediate</span>
+                                </div>
+                                <div class="mentor-skills">
+                                    <span class="skill-tag mini">Go</span>
+                                    <span class="skill-tag mini">Kubernetes</span>
+                                    <span class="skill-tag mini">Microservices</span>
+                                </div>
+                                <div class="mentor-stats">
+                                    <div class="rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span>4.0 / 5</span>
+                                    </div>
+                                    <span class="sessions">15 sessions</span>
+                                </div>
+                            </div>
+                            <div class="mentor-points">
+                                <div class="points-value">1290</div>
+                                <div class="points-label">points</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learners List -->
+            <div class="tab-content" id="learners-tab">
+                <div class="ranking-section">
+                    <div class="section-header">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h2>Top Learners by Progress</h2>
+                    </div>
+                    <div class="coming-soon">
+                        <p>Learner rankings coming soon!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <a href="index.html" class="floating-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Feed</span>
+        </a>
+        <a href="#" class="floating-nav-item" onclick="openCreatePostModal()">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create Post</span>
+        </a>
+        <a href="profile.html" class="floating-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="leaderboard.js"></script>
+    <script src="create-post-modal.js"></script>
+    <script src="challenges-modal.js"></script>
+</body>
+</html>

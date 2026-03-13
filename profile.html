@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerPro - Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="create-post-modal.css">
+    <link rel="stylesheet" href="challenges-modal.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="logo.svg" alt="PeerPro" class="logo-image">
+                </div>
+                <span class="logo-text">PeerPro</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    Feed
+                </a>
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fas fa-trophy"></i>
+                    Leaderboard
+                </a>
+                <button class="nav-item challenges-btn" onclick="openChallengesModal()">
+                    <i class="fas fa-bullseye"></i>
+                    Challenges
+                </button>
+            </nav>
+            
+            <div class="user-section">
+                <div class="points" onclick="openBuyPointsModal()">
+                    <i class="fas fa-star"></i>
+                    <span>1000 pts</span>
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="user-profile" onclick="window.location.href='profile.html'">
+                    <div class="user-avatar">J</div>
+                    <span class="username">John Doe</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <div class="user-avatar large profile-main">J</div>
+                    </div>
+                    <div class="profile-details">
+                        <h1 class="profile-name">John Doe</h1>
+                        <div class="profile-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>john.doe@example.com</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Joined 01/01/2025</span>
+                            </div>
+                        </div>
+                        <div class="profile-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">4.7 / 5</span>
+                            <span class="sessions-count">23 sessions</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="edit-profile-btn">
+                        <i class="fas fa-edit"></i>
+                        Edit Profile
+                    </button>
+                    <button class="download-cert-btn" onclick="downloadCertificate()">
+                        <i class="fas fa-download"></i>
+                        Download Certificate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">1000</div>
+                        <div class="stat-label">Current Points</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon trending">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">2450</div>
+                        <div class="stat-label">Total Earned</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon rating">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">4.7</div>
+                        <div class="stat-label">Average Rating</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon sessions">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">20</div>
+                        <div class="stat-label">Completed Sessions</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon leaderboard">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Top 3 in Leaderboard</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card badges-card" onmouseover="showBadgeTooltip()" onmouseout="hideBadgeTooltip()">
+                    <div class="stat-icon badges">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Badges Earned</div>
+                    </div>
+                    <div class="badge-tooltip" id="badgeTooltip">
+                        <div class="badge-item">
+                            <i class="fas fa-star badge-icon gold"></i>
+                            <span>Top Performer</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-fire badge-icon red"></i>
+                            <span>Streak Master</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-brain badge-icon purple"></i>
+                            <span>Problem Solver</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-users badge-icon blue"></i>
+                            <span>Team Player</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-graduation-cap badge-icon green"></i>
+                            <span>Mentor</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-rocket badge-icon orange"></i>
+                            <span>Fast Learner</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-shield-alt badge-icon teal"></i>
+                            <span>Verified Expert</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-lightbulb badge-icon yellow"></i>
+                            <span>Innovator</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-handshake badge-icon pink"></i>
+                            <span>Helper</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-code badge-icon indigo"></i>
+                            <span>Code Master</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-crown badge-icon gold-crown"></i>
+                            <span>Champion</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-gem badge-icon diamond"></i>
+                            <span>Elite</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="skills-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-cogs"></i>
+                        <h2>Skills & Expertise</h2>
+                    </div>
+                    <button class="verify-skills-btn">
+                        <i class="fas fa-shield-alt"></i>
+                        Verify New Skills
+                    </button>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-badge verified">
+                        <div class="skill-content">
+                            <div class="skill-name">React</div>
+                            <div class="skill-level">Advanced</div>
+                        </div>
+                        <div class="skill-verification">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-badge verified">
+                        <div class="skill-content">
+                            <div class="skill-name">JavaScript</div>
+                            <div class="skill-level">Expert</div>
+                        </div>
+                        <div class="skill-verification">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-badge verified">
+                        <div class="skill-content">
+                            <div class="skill-name">TypeScript</div>
+                            <div class="skill-level">Intermediate</div>
+                        </div>
+                        <div class="skill-verification">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-badge">
+                        <div class="skill-content">
+                            <div class="skill-name">CSS</div>
+                            <div class="skill-level">Advanced</div>
+                        </div>
+                        <div class="skill-verification pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Tabs -->
+            <div class="activity-section">
+                <div class="tabs-container">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="posts">My Posts</button>
+                        <button class="tab-btn" data-tab="sessions">My Sessions</button>
+                    </div>
+                </div>
+
+                <!-- Posts Tab -->
+                <div class="tab-content active" id="posts-tab">
+                    <div class="posts-container">
+                        <div class="posts-list">
+                            <!-- Post 1 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +150 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>React Hooks Mastery Session</h4>
+                                    <p>Conducted an advanced session on React Hooks covering useState, useEffect, useContext, and custom hooks. Built a complete todo application demonstrating practical implementation.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 20, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 30m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            3 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">React</span>
+                                        <span class="skill-tag small">JavaScript</span>
+                                        <span class="skill-tag small">Frontend</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 2 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +200 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>Full-Stack Development Mentoring</h4>
+                                    <p>Guided a student through the complete MERN stack development process. Covered MongoDB setup, Express APIs, React frontend, and Node.js backend integration.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 18, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            3h 15m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            1 learner
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">MERN Stack</span>
+                                        <span class="skill-tag small">MongoDB</span>
+                                        <span class="skill-tag small">Node.js</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 3 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +175 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>JavaScript ES6+ Deep Dive</h4>
+                                    <p>Comprehensive session covering modern JavaScript features including arrow functions, destructuring, modules, promises, and async/await patterns with practical examples.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 15, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 45m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            2 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">JavaScript</span>
+                                        <span class="skill-tag small">ES6+</span>
+                                        <span class="skill-tag small">Async Programming</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 4 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +160 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>API Development with Express.js</h4>
+                                    <p>Taught RESTful API development using Express.js, including middleware implementation, authentication, error handling, and database integration with MongoDB.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 12, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 20m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            4 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">Express.js</span>
+                                        <span class="skill-tag small">API Development</span>
+                                        <span class="skill-tag small">Backend</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 5 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +140 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>CSS Grid and Flexbox Workshop</h4>
+                                    <p>Interactive workshop on modern CSS layout techniques. Covered Grid properties, Flexbox alignment, responsive design patterns, and practical layout challenges.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 10, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 00m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            5 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">CSS</span>
+                                        <span class="skill-tag small">Grid</span>
+                                        <span class="skill-tag small">Flexbox</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 6 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +185 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>Git Version Control Mastery</h4>
+                                    <p>Comprehensive Git tutorial covering branching strategies, merge conflicts, rebasing, advanced workflows, and collaborative development practices using GitHub.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 8, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 15m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            3 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">Git</span>
+                                        <span class="skill-tag small">Version Control</span>
+                                        <span class="skill-tag small">GitHub</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 7 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +220 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>Python Data Science Fundamentals</h4>
+                                    <p>Introduction to data science with Python covering pandas for data manipulation, numpy for numerical computing, and matplotlib for data visualization with real datasets.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 5, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            3h 30m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            2 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">Python</span>
+                                        <span class="skill-tag small">Data Science</span>
+                                        <span class="skill-tag small">Pandas</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 8 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +195 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>DevOps CI/CD Pipeline Setup</h4>
+                                    <p>Hands-on session setting up continuous integration and deployment pipelines using GitHub Actions, Docker containerization, and AWS deployment strategies.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 3, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 50m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            3 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">DevOps</span>
+                                        <span class="skill-tag small">CI/CD</span>
+                                        <span class="skill-tag small">Docker</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 9 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +165 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>Database Design & SQL Optimization</h4>
+                                    <p>Database architecture session covering normalization, indexing strategies, query optimization, and performance tuning using PostgreSQL with practical examples.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 1, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 35m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            4 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">SQL</span>
+                                        <span class="skill-tag small">Database</span>
+                                        <span class="skill-tag small">PostgreSQL</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 10 -->
+                            <div class="my-post-card">
+                                <div class="post-header">
+                                    <div class="post-status completed">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Completed</span>
+                                    </div>
+                                    <div class="post-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +180 pts
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>Machine Learning Basics with Python</h4>
+                                    <p>Introduction to machine learning concepts using scikit-learn. Covered supervised learning, linear regression, classification algorithms, and model evaluation techniques.</p>
+                                    <div class="post-meta">
+                                        <span class="post-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Aug 28, 2025
+                                        </span>
+                                        <span class="post-duration">
+                                            <i class="fas fa-clock"></i>
+                                            3h 00m
+                                        </span>
+                                        <span class="post-participants">
+                                            <i class="fas fa-users"></i>
+                                            6 learners
+                                        </span>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="skill-tag small">Machine Learning</span>
+                                        <span class="skill-tag small">Python</span>
+                                        <span class="skill-tag small">Scikit-learn</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sessions Tab -->
+                <div class="tab-content" id="sessions-tab">
+                    <div class="sessions-container">
+                        <div class="sessions-list">
+                            <!-- Session 1 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">S</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Sarah Johnson</span>
+                                            <span class="session-type">Mentor</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +150 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>React Hooks Deep Dive</h4>
+                                    <p>Comprehensive session covering useState, useEffect, and custom hooks. Built a todo app together.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 20, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 30m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            4.8
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 2 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">A</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Alex Chen</span>
+                                            <span class="session-type">Student</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points spent">
+                                        <i class="fas fa-arrow-down"></i>
+                                        -120 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>Python Data Structures</h4>
+                                    <p>Learned about lists, dictionaries, sets, and tuples. Practiced with coding exercises.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 18, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 00m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            4.9
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 3 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">M</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Mike Rodriguez</span>
+                                            <span class="session-type">Mentor</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +200 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>Full-Stack Development Roadmap</h4>
+                                    <p>Discussed career path, technologies to learn, and created a personalized learning plan.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 15, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            1h 45m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            5.0
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 4 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">E</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Emma Wilson</span>
+                                            <span class="session-type">Student</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points spent">
+                                        <i class="fas fa-arrow-down"></i>
+                                        -180 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>CSS Grid & Flexbox Mastery</h4>
+                                    <p>Deep dive into modern CSS layout techniques with practical examples and exercises.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 12, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            3h 00m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            4.7
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 5 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">D</div>
+                                        <div class="user-info">
+                                            <span class="user-name">David Kim</span>
+                                            <span class="session-type">Mentor</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +175 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>JavaScript ES6+ Features</h4>
+                                    <p>Explored arrow functions, destructuring, modules, and async/await patterns.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 10, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 15m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            4.6
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 6 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">L</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Lisa Thompson</span>
+                                            <span class="session-type">Student</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points spent">
+                                        <i class="fas fa-arrow-down"></i>
+                                        -90 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>Git & Version Control Basics</h4>
+                                    <p>Introduction to Git commands, branching strategies, and collaboration workflows.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 8, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            1h 30m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            4.5
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 7 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">R</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Robert Garcia</span>
+                                            <span class="session-type">Mentor</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +160 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>Database Design Fundamentals</h4>
+                                    <p>Covered relational database concepts, normalization, and SQL query optimization.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 5, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 45m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            4.8
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 8 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">N</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Nina Patel</span>
+                                            <span class="session-type">Student</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points spent">
+                                        <i class="fas fa-arrow-down"></i>
+                                        -140 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>Machine Learning Basics</h4>
+                                    <p>Introduction to ML concepts, supervised learning, and hands-on with scikit-learn.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 3, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 30m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            4.9
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 9 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">T</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Tom Anderson</span>
+                                            <span class="session-type">Mentor</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +185 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>API Development with Node.js</h4>
+                                    <p>Built RESTful APIs using Express.js, middleware, authentication, and error handling.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Sep 1, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            3h 15m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            5.0
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session 10 -->
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <div class="session-user">
+                                        <div class="user-avatar small">K</div>
+                                        <div class="user-info">
+                                            <span class="user-name">Kate Brown</span>
+                                            <span class="session-type">Student</span>
+                                        </div>
+                                    </div>
+                                    <div class="session-points spent">
+                                        <i class="fas fa-arrow-down"></i>
+                                        -110 pts
+                                    </div>
+                                </div>
+                                <div class="session-content">
+                                    <h4>Responsive Web Design</h4>
+                                    <p>Mobile-first approach, media queries, and creating layouts that work on all devices.</p>
+                                    <div class="session-meta">
+                                        <span class="session-date">
+                                            <i class="fas fa-calendar"></i>
+                                            Aug 28, 2025
+                                        </span>
+                                        <span class="session-duration">
+                                            <i class="fas fa-clock"></i>
+                                            2h 00m
+                                        </span>
+                                        <span class="session-rating">
+                                            <i class="fas fa-star"></i>
+                                            4.7
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Buy Points Modal -->
+    <div id="buyPointsModal" class="modal">
+        <div class="modal-overlay" onclick="closeBuyPointsModal()"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-credit-card"></i>
+                    <h2>Buy Points</h2>
+                </div>
+                <button class="close-btn" onclick="closeBuyPointsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-content">
+                <div class="points-packages">
+                    <!-- Starter Pack -->
+                    <div class="package-card">
+                        <div class="package-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="package-header">
+                            <h3>Starter Pack</h3>
+                            <p>Perfect for a few learning sessions</p>
+                        </div>
+                        <div class="package-points">
+                            <span class="points-amount">500</span>
+                            <span class="points-label">points</span>
+                        </div>
+                        <div class="package-price">
+                            <span class="price-main">$4.99</span>
+                            <span class="price-per">$1.00 per 100 points</span>
+                        </div>
+                        <button class="purchase-btn secondary">Purchase</button>
+                    </div>
+                    
+                    <!-- Popular Pack -->
+                    <div class="package-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <div class="package-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="package-header">
+                            <h3>Popular Pack</h3>
+                            <p>Most chosen by learners</p>
+                        </div>
+                        <div class="package-points">
+                            <span class="points-amount">1,200</span>
+                            <span class="points-label">points</span>
+                        </div>
+                        <div class="package-price">
+                            <span class="price-main">$9.99</span>
+                            <span class="price-per">$0.83 per 100 points</span>
+                        </div>
+                        <button class="purchase-btn primary">Purchase</button>
+                    </div>
+                    
+                    <!-- Premium Pack -->
+                    <div class="package-card">
+                        <div class="package-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="package-header">
+                            <h3>Premium Pack</h3>
+                            <p>For serious skill development</p>
+                        </div>
+                        <div class="package-points">
+                            <span class="points-amount">2,500</span>
+                            <span class="points-label">points</span>
+                        </div>
+                        <div class="package-price">
+                            <span class="price-main">$19.99</span>
+                            <span class="price-per">$0.80 per 100 points</span>
+                        </div>
+                        <button class="purchase-btn secondary">Purchase</button>
+                    </div>
+                    
+                    <!-- Ultimate Pack -->
+                    <div class="package-card ultimate">
+                        <div class="ultimate-badge">Best Value</div>
+                        <div class="package-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="package-header">
+                            <h3>Ultimate Pack</h3>
+                            <p>Maximum learning potential</p>
+                        </div>
+                        <div class="package-points">
+                            <span class="points-amount">5,000</span>
+                            <span class="points-label">points</span>
+                        </div>
+                        <div class="package-price">
+                            <span class="price-main">$34.99</span>
+                            <span class="price-per">$0.70 per 100 points</span>
+                        </div>
+                        <button class="purchase-btn primary">Purchase</button>
+                    </div>
+                </div>
+                
+                <!-- Benefits Section -->
+                <div class="benefits-section">
+                    <div class="benefits-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Why buy points?</h3>
+                    </div>
+                    <ul class="benefits-list">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            Access premium mentoring sessions
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            Learn from experts in your field
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            Get personalized guidance and feedback
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            Support the PeerPro community
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Footer -->
+                <div class="modal-footer">
+                    <p class="security-note">
+                        <i class="fas fa-shield-alt"></i>
+                        Secure payment powered by Stripe. Your purchase supports the PeerPro community.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <a href="index.html" class="floating-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Feed</span>
+        </a>
+        <a href="#" class="floating-nav-item" onclick="openCreatePostModal()">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create Post</span>
+        </a>
+        <a href="profile.html" class="floating-nav-item active">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+    <script src="create-post-modal.js"></script>
+    <script src="challenges-modal.js"></script>
+</body>
+</html>

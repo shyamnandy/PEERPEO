@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerPro - Learning Feed</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="create-post-modal.css">
+    <link rel="stylesheet" href="challenges-modal.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="logo.svg" alt="PeerPro" class="logo-image">
+                </div>
+                <span class="logo-text">PeerPro</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fas fa-trophy"></i>
+                    Leaderboard
+                </a>
+                <button class="nav-item challenges-btn" onclick="openChallengesModal()">
+                    <i class="fas fa-bullseye"></i>
+                    Challenges
+                </button>
+            </nav>
+            
+            <div class="user-section">
+                <div class="points" onclick="openBuyPointsModal()">
+                    <i class="fas fa-star"></i>
+                    <span>1000 pts</span>
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="user-profile" onclick="window.location.href='profile.html'">
+                    <div class="user-avatar">J</div>
+                    <span class="username">John Doe</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Learning Feed</h1>
+                    <p class="page-subtitle">Discover learning opportunities and help others grow</p>
+                </div>
+                <button class="create-post-btn" onclick="openCreatePostModal()">
+                    <i class="fas fa-plus"></i>
+                    Create Post
+                </button>
+            </div>
+
+            <!-- Feed Content -->
+            <div class="feed-content">
+                <!-- Post 1 - Sarah Johnson -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">S</div>
+                            <div class="user-details">
+                                <span class="user-name">Sarah Johnson</span>
+                                <span class="user-type learner">Learner</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>150 pts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-content">
+                        <p>Looking for help with React hooks and state management. I'm building a todo app and struggling with useEffect dependencies.</p>
+                        
+                        <div class="post-tags">
+                            <span class="skill-tag small">React</span>
+                            <span class="skill-tag small">JavaScript</span>
+                            <span class="skill-tag small">Frontend</span>
+                        </div>
+                    </div>
+
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept & Mentor</button>
+                    </div>
+                </div>
+
+                <!-- Post 2 - Mike Chen -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small mike">M</div>
+                            <div class="user-details">
+                                <span class="user-name">Mike Chen</span>
+                                <span class="user-type learner">Learner</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>200 pts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-content">
+                        <p>Need guidance on implementing CI/CD pipelines with GitHub Actions. Want to learn best practices for automated testing and deployment.</p>
+                        
+                        <div class="post-tags">
+                            <span class="skill-tag small">DevOps</span>
+                            <span class="skill-tag small">GitHub Actions</span>
+                            <span class="skill-tag small">Node.js</span>
+                        </div>
+                    </div>
+
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept & Mentor</button>
+                    </div>
+                </div>
+
+                <!-- Post 3 - Alex Rodriguez -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">A</div>
+                            <div class="user-details">
+                                <span class="username">Alex Rodriguez</span>
+                                <span class="user-type mentor">Mentor</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>180 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Offering advanced Python mentorship focusing on machine learning and data analysis. Let's dive deep into scikit-learn and pandas!</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">Python</span>
+                            <span class="skill-tag small">Machine Learning</span>
+                            <span class="skill-tag small">Data Science</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Post 4 - Emma Thompson -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">E</div>
+                            <div class="user-details">
+                                <span class="username">Emma Thompson</span>
+                                <span class="user-type learner">Learner</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>120 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Looking for help with responsive web design. Need to understand CSS Grid and Flexbox better for my portfolio project.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">CSS</span>
+                            <span class="skill-tag small">Responsive Design</span>
+                            <span class="skill-tag small">Frontend</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept & Mentor</button>
+                    </div>
+                </div>
+
+                <!-- Post 5 - David Kim -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">D</div>
+                            <div class="user-details">
+                                <span class="username">David Kim</span>
+                                <span class="user-type mentor">Mentor</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>250 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Backend development expert offering Node.js and Express.js sessions. API design, authentication, and database integration covered.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">Node.js</span>
+                            <span class="skill-tag small">Express.js</span>
+                            <span class="skill-tag small">Backend</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Post 6 - Lisa Chen -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">L</div>
+                            <div class="user-details">
+                                <span class="username">Lisa Chen</span>
+                                <span class="user-type learner">Learner</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>150 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>New to React and struggling with state management. Looking for guidance on hooks and context API for my first project.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">React</span>
+                            <span class="skill-tag small">JavaScript</span>
+                            <span class="skill-tag small">State Management</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept & Mentor</button>
+                    </div>
+                </div>
+
+                <!-- Post 7 - Marcus Johnson -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">M</div>
+                            <div class="user-details">
+                                <span class="username">Marcus Johnson</span>
+                                <span class="user-type mentor">Mentor</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>200 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Cloud infrastructure specialist. Teaching AWS, Docker, and Kubernetes for scalable application deployment.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">AWS</span>
+                            <span class="skill-tag small">Docker</span>
+                            <span class="skill-tag small">DevOps</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Post 8 - Sofia Garcia -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">S</div>
+                            <div class="user-details">
+                                <span class="username">Sofia Garcia</span>
+                                <span class="user-type learner">Learner</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>90 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Need help understanding algorithms and data structures. Preparing for technical interviews and want to improve problem-solving skills.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">Algorithms</span>
+                            <span class="skill-tag small">Data Structures</span>
+                            <span class="skill-tag small">Interview Prep</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept & Mentor</button>
+                    </div>
+                </div>
+
+                <!-- Post 9 - Ryan Wilson -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">R</div>
+                            <div class="user-details">
+                                <span class="username">Ryan Wilson</span>
+                                <span class="user-type mentor">Mentor</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>300 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Full-stack development mentor specializing in MERN stack. From database design to deployment - let's build something amazing together!</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">MongoDB</span>
+                            <span class="skill-tag small">React</span>
+                            <span class="skill-tag small">Full-Stack</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Post 10 - Maya Patel -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">M</div>
+                            <div class="user-details">
+                                <span class="username">Maya Patel</span>
+                                <span class="user-type learner">Learner</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>160 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Looking to transition into UX/UI design. Need guidance on design principles, tools like Figma, and building a portfolio.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">UI/UX</span>
+                            <span class="skill-tag small">Figma</span>
+                            <span class="skill-tag small">Design</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept & Mentor</button>
+                    </div>
+                </div>
+
+                <!-- Post 11 - James Brown -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">J</div>
+                            <div class="user-details">
+                                <span class="username">James Brown</span>
+                                <span class="user-type mentor">Mentor</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>220 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Mobile app development with React Native. From setup to app store deployment, I'll guide you through the entire process.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">React Native</span>
+                            <span class="skill-tag small">Mobile</span>
+                            <span class="skill-tag small">iOS/Android</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Challenge Post 1 - TechCorp Solutions -->
+                <div class="post-card challenge-post" data-challenge-id="ai-customer-support-chatbot">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar company">TC</div>
+                            <div class="user-details">
+                                <span class="username">TechCorp Solutions</span>
+                                <span class="user-type company">Company Challenge</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="reward-amount">
+                                <i class="fas fa-trophy"></i>
+                                <span>$15,000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="challenge-indicator">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Company Challenge</span>
+                        </div>
+                        <h3>Build an AI-Powered Customer Support Chatbot</h3>
+                        <p>We need an intelligent chatbot to handle 10,000+ daily customer inquiries. Must integrate with our CRM, support multiple languages, and reduce response times by 80%.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">Python</span>
+                            <span class="skill-tag small">Machine Learning</span>
+                            <span class="skill-tag small">NLP</span>
+                            <span class="skill-tag small">API Integration</span>
+                        </div>
+                        <div class="challenge-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>30 days</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-signal"></i>
+                                <span>Intermediate</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>3 participants</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept Challenge</button>
+                    </div>
+                </div>
+
+                <!-- Challenge Post 2 - DataFlow Inc -->
+                <div class="post-card challenge-post" data-challenge-id="real-time-analytics-dashboard">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar company">DF</div>
+                            <div class="user-details">
+                                <span class="username">DataFlow Inc</span>
+                                <span class="user-type company">Company Challenge</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="reward-amount">
+                                <i class="fas fa-trophy"></i>
+                                <span>$8,500</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="challenge-indicator">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Company Challenge</span>
+                        </div>
+                        <h3>Real-Time Analytics Dashboard</h3>
+                        <p>Create a responsive dashboard that processes and visualizes streaming data from multiple sources. Must handle 1M+ data points per minute with real-time updates.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">React</span>
+                            <span class="skill-tag small">D3.js</span>
+                            <span class="skill-tag small">WebSocket</span>
+                            <span class="skill-tag small">Node.js</span>
+                        </div>
+                        <div class="challenge-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>21 days</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-signal"></i>
+                                <span>Advanced</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>2 participants</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept Challenge</button>
+                    </div>
+                </div>
+
+                <!-- Post 12 - Anna Lee -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar small">A</div>
+                            <div class="user-details">
+                                <span class="username">Anna Lee</span>
+                                <span class="user-type learner">Learner</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <div class="points-info">
+                                <i class="fas fa-star"></i>
+                                <span>100 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Beginner in web development seeking help with HTML, CSS, and JavaScript fundamentals. Want to build my first website from scratch.</p>
+                        <div class="post-tags">
+                            <span class="skill-tag small">HTML</span>
+                            <span class="skill-tag small">CSS</span>
+                            <span class="skill-tag small">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn secondary">Decline</button>
+                        <button class="action-btn primary">Accept & Mentor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <a href="index.html" class="floating-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Feed</span>
+        </a>
+        <a href="#" class="floating-nav-item" onclick="openCreatePostModal()">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create Post</span>
+        </a>
+        <a href="profile.html" class="floating-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="create-post-modal.js"></script>
+    <script src="challenges-modal.js"></script>
+</body>
+</html>

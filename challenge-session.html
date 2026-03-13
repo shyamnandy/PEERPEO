@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerPro - Challenge Session</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="challenge-session.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="logo.svg" alt="PeerPro" class="logo-image">
+                </div>
+                <span class="logo-text">PeerPro</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    Feed
+                </a>
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fas fa-trophy"></i>
+                    Leaderboard
+                </a>
+                <button class="nav-item challenges-btn" onclick="openChallengesModal()">
+                    <i class="fas fa-bullseye"></i>
+                    Challenges
+                </button>
+            </nav>
+            
+            <div class="user-section">
+                <div class="points" onclick="openBuyPointsModal()">
+                    <i class="fas fa-star"></i>
+                    <span>1000 pts</span>
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="user-profile" onclick="window.location.href='profile.html'">
+                    <div class="user-avatar">J</div>
+                    <span class="username">John Doe</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Back Navigation -->
+            <div class="back-nav">
+                <button onclick="goBack()" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Challenges
+                </button>
+            </div>
+
+            <!-- Challenge Session Details -->
+            <div class="challenge-session-container">
+                <!-- Challenge Header -->
+                <div class="challenge-header-section">
+                    <div class="company-badge">
+                        <div class="company-logo tech">TC</div>
+                        <div class="company-info">
+                            <h2 class="company-name">TechCorp Solutions</h2>
+                            <p class="company-type">Technology • Series B</p>
+                        </div>
+                    </div>
+                    <div class="challenge-status">
+                        <div class="status-badge accepted">
+                            <i class="fas fa-check-circle"></i>
+                            Challenge Accepted
+                        </div>
+                        <div class="reward-amount">
+                            <i class="fas fa-trophy"></i>
+                            $15,000 Reward
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Challenge Title & Description -->
+                <div class="challenge-details-section">
+                    <h1 class="challenge-title">Build an AI-Powered Customer Support Chatbot</h1>
+                    
+                    <div class="challenge-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>30 days remaining</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-signal"></i>
+                            <span class="difficulty intermediate">Intermediate</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users"></i>
+                            <span>3 participants</span>
+                        </div>
+                    </div>
+
+                    <!-- Problem Description -->
+                    <div class="problem-section">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Problem Statement</h3>
+                        <div class="problem-content">
+                            <p>TechCorp Solutions receives over 10,000 customer inquiries daily across multiple channels. Currently, our support team manually handles each query, leading to:</p>
+                            <ul>
+                                <li><strong>Long Response Times:</strong> Average 4-6 hours for initial response</li>
+                                <li><strong>High Operational Costs:</strong> $2M annually in support staff expenses</li>
+                                <li><strong>Inconsistent Quality:</strong> Varying response quality across different agents</li>
+                                <li><strong>Limited Coverage:</strong> No 24/7 support availability</li>
+                                <li><strong>Scalability Issues:</strong> Cannot handle peak traffic during product launches</li>
+                            </ul>
+                            <p>We need an intelligent chatbot that can handle 80% of customer inquiries automatically, integrate seamlessly with our existing CRM system, support multiple languages, and continuously learn from interactions to improve response accuracy.</p>
+                        </div>
+                    </div>
+
+                    <!-- Required Expertise -->
+                    <div class="expertise-section">
+                        <h3><i class="fas fa-brain"></i> Required Expertise</h3>
+                        <div class="expertise-grid">
+                            <div class="expertise-category">
+                                <h4>Technical Skills</h4>
+                                <div class="skill-tags">
+                                    <span class="skill-tag primary">Python</span>
+                                    <span class="skill-tag primary">Machine Learning</span>
+                                    <span class="skill-tag primary">Natural Language Processing</span>
+                                    <span class="skill-tag secondary">TensorFlow/PyTorch</span>
+                                    <span class="skill-tag secondary">REST APIs</span>
+                                </div>
+                            </div>
+                            <div class="expertise-category">
+                                <h4>Integration & Deployment</h4>
+                                <div class="skill-tags">
+                                    <span class="skill-tag primary">API Integration</span>
+                                    <span class="skill-tag primary">Database Design</span>
+                                    <span class="skill-tag secondary">Cloud Services (AWS/Azure)</span>
+                                    <span class="skill-tag secondary">Docker</span>
+                                </div>
+                            </div>
+                            <div class="expertise-category">
+                                <h4>Frontend & UX</h4>
+                                <div class="skill-tags">
+                                    <span class="skill-tag primary">React/JavaScript</span>
+                                    <span class="skill-tag secondary">UI/UX Design</span>
+                                    <span class="skill-tag secondary">Responsive Design</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deliverables -->
+                    <div class="deliverables-section">
+                        <h3><i class="fas fa-tasks"></i> Expected Deliverables</h3>
+                        <div class="deliverables-list">
+                            <div class="deliverable-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Functional Chatbot System</h4>
+                                    <p>Complete AI-powered chatbot with 80%+ accuracy in handling customer queries</p>
+                                </div>
+                            </div>
+                            <div class="deliverable-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>CRM Integration</h4>
+                                    <p>Seamless integration with existing Salesforce CRM system</p>
+                                </div>
+                            </div>
+                            <div class="deliverable-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Multi-language Support</h4>
+                                    <p>Support for English, Spanish, French, and German languages</p>
+                                </div>
+                            </div>
+                            <div class="deliverable-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Admin Dashboard</h4>
+                                    <p>Analytics dashboard for monitoring performance and managing responses</p>
+                                </div>
+                            </div>
+                            <div class="deliverable-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Documentation & Training</h4>
+                                    <p>Complete technical documentation and staff training materials</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Meeting Section -->
+                <div class="schedule-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Schedule Kickoff Meeting</h3>
+                    <p>Schedule an initial meeting with the TechCorp team to discuss requirements, timeline, and next steps.</p>
+                    
+                    <div class="meeting-form">
+                        <div class="form-group">
+                            <label for="meetingDate">Preferred Date</label>
+                            <input type="date" id="meetingDate" name="meetingDate" min="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingTime">Preferred Time</label>
+                            <select id="meetingTime" name="meetingTime" required>
+                                <option value="">Select time</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingDuration">Expected Duration</label>
+                            <select id="meetingDuration" name="meetingDuration" required>
+                                <option value="">Select duration</option>
+                                <option value="30">30 minutes</option>
+                                <option value="60">1 hour</option>
+                                <option value="90">1.5 hours</option>
+                                <option value="120">2 hours</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingNotes">Additional Notes</label>
+                            <textarea id="meetingNotes" name="meetingNotes" placeholder="Any specific topics you'd like to discuss..."></textarea>
+                        </div>
+                        
+                        <button class="schedule-btn" onclick="scheduleMeeting()">
+                            <i class="fab fa-google"></i>
+                            Schedule Google Meet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn secondary" onclick="declineChallenge()">
+                        <i class="fas fa-times"></i>
+                        Decline Challenge
+                    </button>
+                    <button class="action-btn primary" onclick="finishChallenge()">
+                        <i class="fas fa-flag-checkered"></i>
+                        Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rating Modal -->
+    <div id="ratingModal" class="rating-modal">
+        <div class="rating-container">
+            <div class="rating-header">
+                <h3>Rate Your Challenge Experience</h3>
+                <button class="close-rating-btn" onclick="closeRatingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="rating-body">
+                <div class="challenge-summary">
+                    <h4>AI-Powered Customer Support Chatbot</h4>
+                    <p>TechCorp Solutions</p>
+                </div>
+                
+                <div class="rating-section">
+                    <h4>Overall Experience</h4>
+                    <div class="star-rating" data-rating="0">
+                        <i class="fas fa-star" data-value="1"></i>
+                        <i class="fas fa-star" data-value="2"></i>
+                        <i class="fas fa-star" data-value="3"></i>
+                        <i class="fas fa-star" data-value="4"></i>
+                        <i class="fas fa-star" data-value="5"></i>
+                    </div>
+                    <div class="rating-labels">
+                        <span class="rating-label" data-rating="1">Poor</span>
+                        <span class="rating-label" data-rating="2">Fair</span>
+                        <span class="rating-label" data-rating="3">Good</span>
+                        <span class="rating-label" data-rating="4">Very Good</span>
+                        <span class="rating-label" data-rating="5">Excellent</span>
+                    </div>
+                </div>
+                
+                <div class="feedback-section">
+                    <label for="feedbackText">Additional Feedback (Optional)</label>
+                    <textarea id="feedbackText" placeholder="Share your experience working on this challenge..."></textarea>
+                </div>
+                
+                <div class="rating-actions">
+                    <button class="action-btn secondary" onclick="closeRatingModal()">Cancel</button>
+                    <button class="action-btn primary" onclick="submitRating()">Submit Rating</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="challenge-session.js"></script>
+</body>
+</html>

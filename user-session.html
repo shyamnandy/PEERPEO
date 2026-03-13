@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerPro - Mentoring Session</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user-session.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="logo.svg" alt="PeerPro" class="logo-image">
+                </div>
+                <span class="logo-text">PeerPro</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    Feed
+                </a>
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fas fa-trophy"></i>
+                    Leaderboard
+                </a>
+                <button class="nav-item challenges-btn" onclick="openChallengesModal()">
+                    <i class="fas fa-bullseye"></i>
+                    Challenges
+                </button>
+            </nav>
+            
+            <div class="user-section">
+                <div class="points" onclick="openBuyPointsModal()">
+                    <i class="fas fa-star"></i>
+                    <span>1000 pts</span>
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="user-profile" onclick="window.location.href='profile.html'">
+                    <div class="user-avatar">J</div>
+                    <span class="username">John Doe</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Back Navigation -->
+            <div class="back-nav">
+                <button onclick="goBack()" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Feed
+                </button>
+            </div>
+
+            <!-- User Session Container -->
+            <div class="user-session-container">
+                <!-- User Profile Header -->
+                <div class="session-header">
+                    <div class="user-profile-section">
+                        <div class="user-avatar-large" id="userAvatarLarge">S</div>
+                        <div class="user-info">
+                            <h1 class="user-name" id="userName">Sarah Johnson</h1>
+                            <div class="user-badges">
+                                <span class="user-type-badge learner" id="userTypeBadge">Learner</span>
+                                <div class="user-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="rating-text">4.8 (24 reviews)</span>
+                                </div>
+                            </div>
+                            <div class="user-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>15 Sessions Completed</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Available: Mon-Fri, 2-6 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="points-offered">
+                        <div class="points-badge">
+                            <i class="fas fa-star"></i>
+                            <span id="pointsOffered">180 pts</span>
+                        </div>
+                        <p>Points offered for this session</p>
+                    </div>
+                </div>
+
+                <!-- Learning Request Details -->
+                <div class="request-section">
+                    <h2><i class="fas fa-lightbulb"></i> Learning Request</h2>
+                    <div class="request-content">
+                        <div class="request-text" id="requestText">
+                            I'm working on a React project and struggling with state management using Redux. I need help understanding how to properly structure actions, reducers, and connect components. Also looking for best practices in handling async operations with Redux Toolkit.
+                        </div>
+                        <div class="skill-tags-section">
+                            <h4>Skills Needed:</h4>
+                            <div class="skill-tags" id="skillTags">
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Redux</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">State Management</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session Goals -->
+                <div class="goals-section">
+                    <h3><i class="fas fa-target"></i> Session Goals</h3>
+                    <ul class="goals-list">
+                        <li>Understanding Redux fundamentals and architecture</li>
+                        <li>Setting up Redux store with proper configuration</li>
+                        <li>Creating and dispatching actions effectively</li>
+                        <li>Writing clean reducers with immutable updates</li>
+                        <li>Connecting React components to Redux store</li>
+                        <li>Handling async operations with Redux Toolkit</li>
+                    </ul>
+                </div>
+
+                <!-- Suggested Session Plan -->
+                <div class="session-plan-section">
+                    <h3><i class="fas fa-list-check"></i> Suggested Session Agenda</h3>
+                    <div class="session-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">
+                                <h4>Introduction & Current Understanding (10 min)</h4>
+                                <p>Review current project setup and identify specific pain points</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">
+                                <h4>Redux Concepts Overview (15 min)</h4>
+                                <p>Explain Redux architecture, data flow, and key principles</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">
+                                <h4>Hands-on Implementation (20 min)</h4>
+                                <p>Live coding session to implement Redux in their project</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">4</div>
+                            <div class="timeline-content">
+                                <h4>Best Practices & Q&A (15 min)</h4>
+                                <p>Discuss optimization techniques and answer specific questions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Session -->
+                <div class="schedule-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Schedule Mentoring Session</h3>
+                    <p>Choose a convenient time for both you and the learner to connect.</p>
+                    
+                    <div class="scheduling-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sessionDate">Preferred Date</label>
+                                <input type="date" id="sessionDate" name="sessionDate" min="" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionTime">Preferred Time</label>
+                                <select id="sessionTime" name="sessionTime" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                    <option value="18:00">06:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sessionDuration">Session Duration</label>
+                                <select id="sessionDuration" name="sessionDuration" required>
+                                    <option value="">Select duration</option>
+                                    <option value="30">30 minutes</option>
+                                    <option value="60">1 hour</option>
+                                    <option value="90">1.5 hours</option>
+                                    <option value="120">2 hours</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionType">Session Type</label>
+                                <select id="sessionType" name="sessionType" required>
+                                    <option value="">Select type</option>
+                                    <option value="video">Video Call (Google Meet)</option>
+                                    <option value="screen-share">Screen Sharing Session</option>
+                                    <option value="code-review">Code Review</option>
+                                    <option value="pair-programming">Pair Programming</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="sessionNotes">Preparation Notes</label>
+                            <textarea id="sessionNotes" name="sessionNotes" placeholder="Any specific topics to focus on or materials the learner should prepare..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn secondary" onclick="declineSession()">
+                        <i class="fas fa-times"></i>
+                        Decline Request
+                    </button>
+                    <button class="action-btn primary" onclick="scheduleSession()">
+                        <i class="fab fa-google"></i>
+                        Accept & Schedule Session
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="sessionModal" class="session-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Session Scheduled Successfully!</h3>
+                <button class="close-modal-btn" onclick="closeSessionModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="session-summary">
+                    <h4>Your mentoring session with <span id="modalUserName">Sarah Johnson</span></h4>
+                    <div class="session-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar"></i>
+                            <span id="modalDate">December 15, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="modalTime">2:00 PM - 3:00 PM</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-video"></i>
+                            <span id="modalType">Google Meet Session</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-star"></i>
+                            <span id="modalPoints">You'll earn 180 points upon completion</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="next-steps">
+                    <h4>Next Steps:</h4>
+                    <ul>
+                        <li>Google Calendar event has been created</li>
+                        <li>Notification sent to the learner</li>
+                        <li>Meeting link will be shared 15 minutes before</li>
+                        <li>Session will be added to your profile history</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="action-btn secondary" onclick="closeSessionModal()">Close</button>
+                    <button class="action-btn primary" onclick="goToProfile()">View My Sessions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="user-session.js"></script>
+</body>
+</html>

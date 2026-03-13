@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="32" height="32" rx="6" fill="url(#bg)"/>
+  
+  <!-- Two People Icon -->
+  <g fill="#ffffff">
+    <!-- Person 1 -->
+    <circle cx="11" cy="9" r="3"/>
+    <path d="M6 18 Q6 15 9 15 L13 15 Q16 15 16 18 L16 20 L6 20 Z"/>
+    
+    <!-- Person 2 -->
+    <circle cx="21" cy="9" r="3"/>
+    <path d="M16 18 Q16 15 19 15 L23 15 Q26 15 26 18 L26 20 L16 20 Z"/>
+    
+    <!-- Connection -->
+    <circle cx="16" cy="12" r="1"/>
+    <line x1="14" y1="12" x2="18" y2="12" stroke="#ffffff" stroke-width="1"/>
+  </g>
+  
+  <!-- Knowledge Transfer -->
+  <g fill="#fbbf24" opacity="0.9">
+    <circle cx="13" cy="13" r="0.5"/>
+    <circle cx="19" cy="13" r="0.5"/>
+    <circle cx="16" cy="10" r="0.8"/>
+  </g>
+  
+  <!-- "P" Badge -->
+  <g fill="#ffffff">
+    <rect x="12" y="23" width="8" height="6" rx="1" fill="#1d4ed8"/>
+    <text x="16" y="27.5" font-family="Arial" font-size="5" font-weight="bold" text-anchor="middle" fill="#ffffff">P</text>
+  </g>
+</svg>
